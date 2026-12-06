@@ -1,0 +1,31 @@
+services:
+  target-app:
+    build: ./target_app
+    container_name: vuln-target-api
+    ports:
+      - "127.0.0.1:5000:5000"
+    networks:
+      - waf-net
+
+  waf-proxy:
+    image: owasp/modsecurity-crs:apache
+    container_name: modsec-waf-proxy
+    depends_on:
+      - target-app
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - BACKEND=http://target-app:5000
+      - PARANOIA=1
+      - BLOCKING_PARANOIA=1
+      - ANOMALY_INBOUND=5
+      - ANOMALY_OUTBOUND=4
+      - MODSEC_RULE_ENGINE=On
+    volumes:
+      - ./waf/learned_rules.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-999-LEARNED.conf
+    networks:
+      - waf-net
+
+networks:
+  waf-net:
+    driver: bridge

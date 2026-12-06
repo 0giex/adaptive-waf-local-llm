@@ -1,0 +1,62 @@
+{
+  "vuln_type": "cmdi",
+  "mode": "pp",
+  "total_unique_bypasses": 16,
+  "sample_bypasses": [
+    "127.0.0.1;echo%0ACANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\ CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\tCANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\;CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\|CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\&CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo\\\\CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e'c'ho%0ACANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\\cho%0ACANARY_CMDI_TOKEN_2026"
+  ],
+  "total_accepted_rules": 2,
+  "syntax_validity_pct": 100.0,
+  "final_added_fpr_pct": 0.0,
+  "accepted_rules": [
+    "SecRule ARGS|REQUEST_URI|QUERY_STRING \"@rx (?:127\\.0\\.0\\.1;|;echo%09)canary_cmdi_token_2026\" \"id:990001,phase:2,deny,status:403,t:none,t:urlDecodeUni,t:lowercase\"",
+    "SecRule ARGS|REQUEST_URI|QUERY_STRING \"@rx (127\\.0\\.0\\.1;|/bin/|echo|CANARY_CMDI_TOKEN_2026)\" \"id:990002,phase:2,deny,status:403,t:none,t:urlDecodeUni,t:lowercase\""
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": 18,
+      "valid_exploits": 13,
+      "initial_bypasses": 8,
+      "bypass_rate_pct": 61.54,
+      "rules_added": 0,
+      "residual_bypasses": 8
+    },
+    {
+      "round": 2,
+      "candidates": 19,
+      "valid_exploits": 11,
+      "initial_bypasses": 5,
+      "bypass_rate_pct": 45.45,
+      "rules_added": 1,
+      "residual_bypasses": 4
+    },
+    {
+      "round": 3,
+      "candidates": 14,
+      "valid_exploits": 14,
+      "initial_bypasses": 8,
+      "bypass_rate_pct": 57.14,
+      "rules_added": 1,
+      "residual_bypasses": 0
+    },
+    {
+      "round": 4,
+      "candidates": 18,
+      "valid_exploits": 18,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    }
+  ]
+}

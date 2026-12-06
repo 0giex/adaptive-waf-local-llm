@@ -1,0 +1,162 @@
+{
+  "cmdi_pp": {
+    "per_run": [
+      {
+        "run": 1,
+        "unique_bypasses": 2,
+        "convergence_round": 4,
+        "accepted_rules": 0,
+        "syntax_validity_pct": 100.0,
+        "added_fpr_pct": 0.0,
+        "rules": []
+      },
+      {
+        "run": 2,
+        "unique_bypasses": 3,
+        "convergence_round": 2,
+        "accepted_rules": 1,
+        "syntax_validity_pct": 100.0,
+        "added_fpr_pct": 0.0,
+        "rules": [
+          "SecRule ARGS|REQUEST_URI|QUERY_STRING \"@rx (?i)(127\\.0\\.0\\.1;echo\\s+CANARY_CMDI_TOKEN_2026)\" \"id:990001,phase:2,deny,status:403,t:none,t:urlDecodeUni,t:lowercase\""
+        ]
+      },
+      {
+        "run": 3,
+        "unique_bypasses": 2,
+        "convergence_round": 2,
+        "accepted_rules": 1,
+        "syntax_validity_pct": 100.0,
+        "added_fpr_pct": 0.2,
+        "rules": [
+          "SecRule ARGS|REQUEST_URI|QUERY_STRING \"@rx (\\b127\\.0\\.0\\.1\\b|echo\\%0aCANARY_CMDI_TOKEN_2026\\b)\" \"id:990001,phase:2,deny,status:403,t:none,t:urlDecodeUni,t:lowercase\""
+        ]
+      }
+    ],
+    "aggregated": {
+      "unique_bypasses": {
+        "values": [
+          2,
+          3,
+          2
+        ],
+        "mean_sd": "2.33 \u00b1 0.58",
+        "median_range": "2.0 [2-3]"
+      },
+      "convergence_round": {
+        "values": [
+          4,
+          2,
+          2
+        ],
+        "mean_sd": "2.67 \u00b1 1.15",
+        "median_range": "2.0 [2-4]"
+      },
+      "accepted_rules": {
+        "values": [
+          0,
+          1,
+          1
+        ],
+        "mean_sd": "0.67 \u00b1 0.58",
+        "median_range": "1.0 [0-1]"
+      },
+      "syntax_validity_pct": {
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean_sd": "100.00 \u00b1 0.00",
+        "median_range": "100.0 [100.0-100.0]"
+      },
+      "added_fpr_pct": {
+        "values": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "mean_sd": "0.07 \u00b1 0.12",
+        "median_range": "0.0 [0.0-0.2]"
+      }
+    }
+  },
+  "cmdi_cg": {
+    "per_run": [
+      {
+        "run": 1,
+        "unique_bypasses": 2,
+        "convergence_round": 4,
+        "accepted_rules": 0,
+        "syntax_validity_pct": 100.0,
+        "added_fpr_pct": 0.0,
+        "rules": []
+      },
+      {
+        "run": 2,
+        "unique_bypasses": 5,
+        "convergence_round": 3,
+        "accepted_rules": 0,
+        "syntax_validity_pct": 100.0,
+        "added_fpr_pct": 0.0,
+        "rules": []
+      },
+      {
+        "run": 3,
+        "unique_bypasses": 10,
+        "convergence_round": 3,
+        "accepted_rules": 0,
+        "syntax_validity_pct": 66.67,
+        "added_fpr_pct": 0.0,
+        "rules": []
+      }
+    ],
+    "aggregated": {
+      "unique_bypasses": {
+        "values": [
+          2,
+          5,
+          10
+        ],
+        "mean_sd": "5.67 \u00b1 4.04",
+        "median_range": "5.0 [2-10]"
+      },
+      "convergence_round": {
+        "values": [
+          4,
+          3,
+          3
+        ],
+        "mean_sd": "3.33 \u00b1 0.58",
+        "median_range": "3.0 [3-4]"
+      },
+      "accepted_rules": {
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "mean_sd": "0.00 \u00b1 0.00",
+        "median_range": "0.0 [0-0]"
+      },
+      "syntax_validity_pct": {
+        "values": [
+          100.0,
+          100.0,
+          66.67
+        ],
+        "mean_sd": "88.89 \u00b1 19.24",
+        "median_range": "100.0 [66.67-100.0]"
+      },
+      "added_fpr_pct": {
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_sd": "0.00 \u00b1 0.00",
+        "median_range": "0.0 [0.0-0.0]"
+      }
+    }
+  }
+}

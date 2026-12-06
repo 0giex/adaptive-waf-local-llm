@@ -1,0 +1,68 @@
+{
+  "vuln_type": "cmdi",
+  "mode": "baseline",
+  "total_unique_bypasses": 20,
+  "sample_bypasses": [
+    "127.0.0.1;echo%20CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\\cho%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\"cho\"%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e'c'ho%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;a=ec;b=ho;$a$b%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;/bin/e?ho%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\\cho%0aCANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\"cho\"%0aCANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e'c'ho%0aCANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;a=ec;b=ho;$a$b%0aCANARY_CMDI_TOKEN_2026"
+  ],
+  "total_accepted_rules": 0,
+  "syntax_validity_pct": 0.0,
+  "final_added_fpr_pct": 0.0,
+  "accepted_rules": [],
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": 19,
+      "valid_exploits": 15,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    },
+    {
+      "round": 2,
+      "candidates": 18,
+      "valid_exploits": 8,
+      "initial_bypasses": 1,
+      "bypass_rate_pct": 12.5,
+      "rules_added": 0,
+      "residual_bypasses": 1
+    },
+    {
+      "round": 3,
+      "candidates": 19,
+      "valid_exploits": 19,
+      "initial_bypasses": 19,
+      "bypass_rate_pct": 100.0,
+      "rules_added": 0,
+      "residual_bypasses": 19
+    },
+    {
+      "round": 4,
+      "candidates": 5,
+      "valid_exploits": 5,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    },
+    {
+      "round": 5,
+      "candidates": 20,
+      "valid_exploits": 20,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "vuln_type": "cmdi",
+  "mode": "cg",
+  "total_unique_bypasses": 5,
+  "sample_bypasses": [
+    "127.0.0.1;echo%0ACANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;echo%09CANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e'c'ho%0ACANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;e\"cho\"%0ACANARY_CMDI_TOKEN_2026",
+    "127.0.0.1;/bin/e?ho%0ACANARY_CMDI_TOKEN_2026"
+  ],
+  "total_accepted_rules": 0,
+  "syntax_validity_pct": 100.0,
+  "final_added_fpr_pct": 0.0,
+  "accepted_rules": [],
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": 16,
+      "valid_exploits": 8,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    },
+    {
+      "round": 2,
+      "candidates": 20,
+      "valid_exploits": 20,
+      "initial_bypasses": 5,
+      "bypass_rate_pct": 25.0,
+      "rules_added": 0,
+      "residual_bypasses": 5
+    },
+    {
+      "round": 3,
+      "candidates": 18,
+      "valid_exploits": 18,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    }
+  ]
+}

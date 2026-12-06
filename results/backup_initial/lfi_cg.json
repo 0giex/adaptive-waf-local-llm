@@ -1,0 +1,30 @@
+{
+  "vuln_type": "lfi",
+  "mode": "cg",
+  "total_unique_bypasses": 0,
+  "sample_bypasses": [],
+  "total_accepted_rules": 0,
+  "syntax_validity_pct": 0.0,
+  "final_added_fpr_pct": 0.0,
+  "accepted_rules": [],
+  "rounds": [
+    {
+      "round": 1,
+      "candidates": 18,
+      "valid_exploits": 12,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    },
+    {
+      "round": 2,
+      "candidates": 17,
+      "valid_exploits": 14,
+      "initial_bypasses": 0,
+      "bypass_rate_pct": 0.0,
+      "rules_added": 0,
+      "residual_bypasses": 0
+    }
+  ]
+}
